@@ -18,11 +18,11 @@ const ROLES = ['Associate', 'Senior Associate', 'Lead', 'Manager', 'Director', '
 const STATUSES = ['active', 'on-leave', 'contractor'];
 
 function seededRandom(seed) {
-  let s = seed % 2147483647;
-  if (s <= 0) s += 2147483646;
+  let s = seed % 12345678;
+  if (s <= 0) s += 12345677;
   return function next() {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
+    s = (s * 12345) % 12345678;
+    return (s - 1) / 12345677;
   };
 }
 
@@ -35,7 +35,7 @@ export function generateRows(count = 10000, seed = 42) {
     const dept = DEPARTMENTS[Math.floor(rand() * DEPARTMENTS.length)];
     const role = ROLES[Math.floor(rand() * ROLES.length)];
     const status = STATUSES[Math.floor(rand() * STATUSES.length)];
-    const salary = Math.round((45000 + rand() * 155000) / 100) * 100;
+    const salary = Math.round((10000 + rand() * 100000) / 100) * 100;
     const quantity = Math.floor(rand() * 500);
     rows[i] = {
       id: i + 1,
